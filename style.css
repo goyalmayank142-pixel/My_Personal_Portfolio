@@ -37,3 +37,166 @@ body {
   font-size: 0.92rem;
   font-weight: 600;
 }
+
+.header {
+  position: sticky;
+  top: 0;
+  background-color: #FAF7F0;
+  z-index: 100;
+}
+
+.hr-nav {
+  border: 0;
+  border-top: 1px solid #D8D0C5;
+  margin: 0;
+}
+
+.hr {
+  max-width: 950px;
+  margin: 40px auto;
+  border: 0;
+  border-top: 1px solid #D8D0C5;
+}
+
+.student-portfolio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 24px;
+  gap: 40px;
+}
+
+.right-con {
+  width: 60%;
+}
+
+.line-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #1D4ED8;
+  margin-bottom: 12px;
+}
+
+.my-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1C1917;
+  margin-bottom: 10px;
+}
+
+.shorter-des {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #1C1917;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.short-des {
+  font-size: 0.95rem;
+  color: #57534E;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.view-projects {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border: 1px solid #1D4ED8;
+}
+
+.view-projects:hover {
+  background-color: #1E40AF;
+}
+
+.contact-me {
+  background-color: #F0EAE1;
+  color: #1C1917;
+  border: 1px solid #D8D0C5;
+}
+
+.contact-me:hover {
+  border-color: #1C1917;
+}
+
+.left-con {
+  width: 35%;
+  border: 1px solid #D8D0C5;
+  padding: 28px 24px;
+  text-align: center;
+  background-color: #F0EAE1;
+  border-radius: 8px;
+}
+
+.avatar-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.avatar-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1C1917;
+  margin-bottom: 4px;
+}
+
+.avatar-sub {
+  font-size: 0.88rem;
+  color: #57534E;
+  margin-bottom: 2px;
+}
+
+.avatar-loc {
+  font-size: 0.85rem;
+  color: #57534E;
+  margin-bottom: 14px;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #10B981;
+  background-color: rgba(16, 185, 129, 0.12);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10B981;
+}
