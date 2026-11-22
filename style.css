@@ -342,3 +342,86 @@ section h2 {
   padding: 5px 12px;
   border-radius: 20px;
 }
+
+.projects-section {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background-color: #F0EAE1;
+  border: 1px solid #D8D0C5;
+  padding: 22px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: #1D4ED8;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.project-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1D4ED8;
+  background-color: rgba(29, 78, 216, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.repo-link {
+  color: #57534E;
+  transition: color 0.2s ease;
+}
+
+.repo-link:hover {
+  color: #1D4ED8;
+}
+
+.project-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1C1917;
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  font-size: 0.88rem;
+  color: #57534E;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tech-pills span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #E4DCD0;
+  color: #1C1917;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
