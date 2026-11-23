@@ -425,3 +425,169 @@ section h2 {
   padding: 3px 8px;
   border-radius: 4px;
 }
+
+.achievements-section {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+.achieve-box {
+  background-color: #F0EAE1;
+  border: 1px solid #D8D0C5;
+  padding: 24px 28px;
+  border-radius: 6px;
+}
+
+.achieve-list {
+  list-style: none;
+}
+
+.achieve-list li {
+  font-size: 0.92rem;
+  color: #57534E;
+  margin-bottom: 14px;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 20px;
+}
+
+.achieve-list li:last-child {
+  margin-bottom: 0;
+}
+
+.achieve-list li::before {
+  content: ✔;
+  position: absolute;
+  left: 0;
+  color: #1D4ED8;
+  font-weight: bold;
+}
+
+.achieve-list strong {
+  color: #1C1917;
+}
+
+.contact-section {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  background-color: #F0EAE1;
+  border: 1px solid #D8D0C5;
+  padding: 28px;
+  border-radius: 6px;
+}
+
+.contact-subhead {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1C1917;
+  margin-bottom: 10px;
+}
+
+.contact-info p {
+  font-size: 0.9rem;
+  color: #57534E;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-item {
+  font-size: 0.88rem;
+  color: #1C1917;
+}
+
+.contact-item strong {
+  color: #1D4ED8;
+  display: inline-block;
+  width: 65px;
+}
+
+.contact-item a {
+  color: #1C1917;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-item a:hover {
+  color: #1D4ED8;
+  text-decoration: underline;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1C1917;
+}
+
+.form-group input,
+.form-group textarea {
+  background-color: #FAF7F0;
+  border: 1px solid #D8D0C5;
+  color: #1C1917;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  border-radius: 4px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #1D4ED8;
+}
+
+.submit-btn {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.submit-btn:hover {
+  background-color: #1E40AF;
+}
+
+.footer {
+  max-width: 950px;
+  margin: 30px auto 20px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.footer-content {
+  font-size: 0.85rem;
+  color: #57534E;
+  line-height: 1.6;
+}
+
+.footer-sub {
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
