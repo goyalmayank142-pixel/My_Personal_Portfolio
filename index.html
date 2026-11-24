@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mayank Goyal | Portfolio</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  
+  <link rel="stylesheet" href="style.css?v=1.0">
 </head>
 <body>
+
+  <input type="checkbox" id="theme-toggle" hidden aria-label="Toggle dark mode"> 
+
   <div class="page-wrapper">
+    <!-- Header -->
     <header class="header">
       <div class="person-name">Mayank Goyal</div>
       <nav class="nav-links">
@@ -19,17 +25,24 @@
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
         <a href="#contact">Contact</a>
       </nav>
+      <label for="theme-toggle" class="theme-btn" title="Toggle theme">
+        <span class="theme-light">LIGHT</span> / <span class="theme-dark">DARK</span>
+      </label>
     </header>
     <hr class="hr-nav">
 
+    <!-- Hero Section -->
     <section class="student-portfolio" id="home">
       <div class="right-con">
         <p class="line-header">STUDENT PORTFOLIO</p>
+        
         <h1 class="my-name">Hi, I'm Mayank Goyal</h1>
         <p class="shorter-des">First-Year B.Tech CSE Student at Bosscoder School of Technology, Bengaluru</p>
         <p class="short-des">I am a passionate software engineering undergraduate focused on full-stack web development, algorithms, and practical AI applications. I enjoy crafting responsive user experiences, writing clean modular code, and building real-world tools that solve everyday problems.</p>
+
         <div class="buttons">
           <a href="#projects" class="btn view-projects">View Projects</a>
           <a href="#contact" class="btn contact-me">Contact Me</a>
@@ -46,6 +59,7 @@
         </div>
       </div>
     </section>
+    <hr class="hr">
 
     <!-- About Me Section -->
     <section class="about-me" id="about">
@@ -144,6 +158,7 @@
         </div>
       </div>
 
+      <!-- Skill Badges -->
       <div class="skill-tags">
         <span class="tag">Responsive Web Design</span>
         <span class="tag">CLI & Terminal Navigation</span>
@@ -289,5 +304,6 @@
       </div>
     </footer>
   </div>
+
 </body>
 </html>
