@@ -36,6 +36,14 @@ export interface VaultDocument {
   createdAt: number;
   lastOpenedAt: number;
   blob: Blob;
+  shareToken?: string;
+}
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: number;
 }
 
 export type GatekeeperDecision =
