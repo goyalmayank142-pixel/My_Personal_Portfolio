@@ -1,3 +1,8 @@
+node_modules/
+onedoc/node_modules/
+onedoc/dist/
 .DS_Store
-Thumbs.db
-*.tmp
+*.log
+*.textClipping
+coverage/
+

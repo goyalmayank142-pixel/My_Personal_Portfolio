@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneDoc — AI Model Concept Map (One-Liner Cheat Sheet)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-fg: #ffffff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --cyan: #06b6d4;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --slate: #64748b;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1e293b;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #6366f1;
+      --primary-fg: #ffffff;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .rainbow-bar {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #06b6d4, #6366f1, #8b5cf6, #10b981, #f59e0b, #f43f5e);
+    }
+
+    /* Header */
+    .hero {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .pill-meta {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.88; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+
+    /* Section Header + Filter Bar */
+    .section-pad {
+      padding: 16px 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+    }
+
+    /* SVG Concept Map */
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg#concept-svg {
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .concept-node {
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .concept-node:hover {
+      filter: brightness(1.03);
+    }
+
+    .connector {
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
+    }
+
+    .dimmed {
+      opacity: 0.2 !important;
+    }
+
+    .spotlight-bar {
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spotlight-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.14);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--accent, var(--indigo));
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: opacity 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .model-card.highlighted {
+      box-shadow: 0 0 0 2px var(--accent, var(--primary));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .role-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      background: var(--pill-bg, rgba(99, 102, 241, 0.14));
+      color: var(--accent, var(--indigo));
+    }
+
+    .think-pill {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .one-liner {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .use-when {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Roadmap Strip */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 980px) {
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .roadmap-grid { grid-template-columns: 1fr; }
+    }
+
+    .phase-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent, var(--indigo));
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phase-step {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .phase-pick {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    .phase-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .switch-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+      font-size: 12px;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .switch-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #059669;
+      white-space: nowrap;
+    }
+
+    html.dark .switch-badge { color: #34d399; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 0; background: #ffffff; color: #0f172a; }
+      .container { gap: 10px; max-width: 100%; }
+      .panel { box-shadow: none; break-inside: avoid; }
+      .section-pad { padding: 12px 14px; }
+      svg#concept-svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. COMPACT HEADER BANNER -->
+    <header class="panel">
+      <div class="rainbow-bar"></div>
+      <div class="hero">
+        <div class="hero-left">
+          <div class="badge-row">
+            <span class="badge">ONE-PAGE CONCEPT MAP • MYDOC / ONEDOC</span>
+            <span class="pill-meta">7 Models</span>
+            <span class="pill-meta">One-Liner Guide</span>
+            <span class="pill-meta">Frontend + JS Backend + Security</span>
+          </div>
+          <h1>AI Model Concept Map <span>— One-Liner Cheat Sheet</span></h1>
+          <p class="subtitle">Glance, pick the right model for your OneDoc phase, and build faster.</p>
+        </div>
+        <div class="actions no-print">
+          <button id="theme-toggle" class="btn" type="button" onclick="toggleTheme()">🌙 Dark Mode</button>
+          <button class="btn btn-primary" type="button" onclick="window.print()">🖨️ Print / Save 1-Page PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. INTERACTIVE VISUAL SVG CONCEPT MAP -->
+    <section class="panel section-pad">
+      <div class="section-head">
+        <h2 class="section-title"><span class="dot" style="background: var(--indigo);"></span> Model Concept Map — Click Any Node or Filter</h2>
+        <div class="filters no-print" id="filter-bar">
+          <button class="filter-btn active" data-filter="all" type="button">All Models</button>
+          <button class="filter-btn" data-filter="auto" type="button">Auto-Pilot</button>
+          <button class="filter-btn" data-filter="deep" type="button">Plan &amp; Security</button>
+          <button class="filter-btn" data-filter="build" type="button">Build Frontend &amp; Backend</button>
+          <button class="filter-btn" data-filter="fast" type="button">Fast UI &amp; Tweaks</button>
+          <button class="filter-btn" data-filter="legacy" type="button">Legacy</button>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="concept-svg" viewBox="0 0 1160 500" role="img" aria-label="OneDoc AI Model Concept Map">
+          <defs>
+            <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4f46e5" />
+              <stop offset="50%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+
+          <!-- Connectors -->
+          <g fill="none" stroke-width="2.5" stroke-linecap="round">
+            <path class="connector" data-group="auto" data-model="orchestrator" d="M 580 192 L 580 118" stroke="#6366f1" />
+            <path class="connector" data-group="fast" data-model="hydrogen" d="M 430 226 C 385 200, 370 120, 336 101" stroke="#06b6d4" stroke-dasharray="5 4" />
+            <path class="connector" data-group="build" data-model="neon" d="M 430 274 C 385 300, 370 370, 336 389" stroke="#10b981" stroke-dasharray="5 4" />
+            <path class="connector" data-group="legacy" data-model="argon" d="M 580 308 L 580 382" stroke="#64748b" stroke-dasharray="4 4" />
+            <path class="connector" data-group="deep" data-model="carbon" d="M 730 218 C 778 180, 786 96, 824 75" stroke="#f43f5e" stroke-dasharray="5 4" />
+            <path class="connector" data-group="build" data-model="sonnet" d="M 730 250 L 824 250" stroke="#8b5cf6" />
+            <path class="connector" data-group="deep" data-model="opus" d="M 730 282 C 778 320, 786 404, 824 425" stroke="#f59e0b" stroke-dasharray="5 4" />
+          </g>
+
+          <!-- Center Hub -->
+          <g class="concept-node" data-group="all" data-model="all" onclick="selectFilter('all')">
+            <rect x="430" y="192" width="300" height="116" rx="22" fill="url(#hubGrad)" />
+            <rect x="434" y="196" width="292" height="108" rx="18" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.5" />
+            <text x="580" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">MyDoc / OneDoc</text>
+            <text x="580" y="248" text-anchor="middle" font-size="12.5" font-weight="600" fill="rgba(255,255,255,0.94)">Pick by Project Phase</text>
+            <text x="580" y="268" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.88)">Switch models anytime</text>
+            <text x="580" y="288" text-anchor="middle" font-size="11.5" fill="rgba(255,255,255,0.82)">Files stay safe on disk</text>
+          </g>
+
+          <!-- Top Center: Orchestrator -->
+          <g class="concept-node" data-group="auto" data-model="orchestrator" onclick="spotlightModel('orchestrator')">
+            <rect x="415" y="14" width="330" height="104" rx="16" style="fill: var(--card)" stroke="#6366f1" stroke-width="2.2" />
+            <rect x="415" y="14" width="330" height="32" rx="14" fill="rgba(99,102,241,0.16)" />
+            <text x="432" y="35" font-size="13.5" font-weight="800" style="fill: var(--fg)">Antigravity Orchestrator</text>
+            <text x="729" y="34" text-anchor="end" font-size="10" font-weight="700" fill="#6366f1">BEST ALL-IN-ONE</text>
+            <text x="432" y="69" font-size="12" font-weight="600" style="fill: var(--fg)">Smart planner + fast Hydrogen edits.</text>
+            <text x="432" y="92" font-size="11.5" style="fill: var(--muted)">Use when: Building end-to-end auto-pilot</text>
+          </g>
+
+          <!-- Top Left: Hydrogen -->
+          <g class="concept-node" data-group="fast" data-model="hydrogen" onclick="spotlightModel('hydrogen')">
+            <rect x="16" y="42" width="320" height="118" rx="16" style="fill: var(--card)" stroke="#06b6d4" stroke-width="2.2" />
+            <rect x="16" y="42" width="320" height="32" rx="14" fill="rgba(6,182,212,0.16)" />
+            <text x="32" y="63" font-size="13.5" font-weight="800" style="fill: var(--fg)">Gemini 4 Hydrogen</text>
+            <text x="320" y="62" text-anchor="end" font-size="10" font-weight="700" fill="#0891b2">SPEED • LOW–HIGH</text>
+            <text x="32" y="99" font-size="12" font-weight="600" style="fill: var(--fg)">Fast UI tweaks, CSS &amp; quick vibe code.</text>
+            <text x="32" y="122" font-size="11.5" style="fill: var(--muted)">Use when: Rapid styling &amp; small edits</text>
+            <text x="32" y="142" font-size="11" style="fill: var(--muted)">Also: Orchestrator's default executor</text>
+          </g>
+
+          <!-- Bottom Left: Neon -->
+          <g class="concept-node" data-group="build" data-model="neon" onclick="spotlightModel('neon')">
+            <rect x="16" y="330" width="320" height="118" rx="16" style="fill: var(--card)" stroke="#10b981" stroke-width="2.2" />
+            <rect x="16" y="330" width="320" height="32" rx="14" fill="rgba(16,185,129,0.16)" />
+            <text x="32" y="351" font-size="13.5" font-weight="800" style="fill: var(--fg)">Gemini 4 Neon</text>
+            <text x="320" y="350" text-anchor="end" font-size="10" font-weight="700" fill="#059669">WORKHORSE • HIGH</text>
+            <text x="32" y="387" font-size="12" font-weight="600" style="fill: var(--fg)">Main driver for UI, JS backend &amp; APIs.</text>
+            <text x="32" y="410" font-size="11.5" style="fill: var(--muted)">Use when: Wiring buttons &amp; Lighthouse</text>
+            <text x="32" y="430" font-size="11" style="fill: var(--muted)">Thinking: High (Extra High for hard bugs)</text>
+          </g>
+
+          <!-- Bottom Center: Argon -->
+          <g class="concept-node" data-group="legacy" data-model="argon" onclick="spotlightModel('argon')">
+            <rect x="415" y="382" width="330" height="104" rx="16" style="fill: var(--card)" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4" />
+            <rect x="415" y="382" width="330" height="32" rx="14" fill="rgba(100,116,139,0.14)" />
+            <text x="432" y="403" font-size="13.5" font-weight="800" style="fill: var(--fg)">Gemini 4 Argon</text>
+            <text x="729" y="402" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">LEGACY TIER</text>
+            <text x="432" y="437" font-size="12" font-weight="600" style="fill: var(--fg)">Older launch tier superseded by Neon.</text>
+            <text x="432" y="460" font-size="11.5" style="fill: var(--muted)">Use when: Skip — pick Neon instead</text>
+          </g>
+
+          <!-- Top Right: Carbon -->
+          <g class="concept-node" data-group="deep" data-model="carbon" onclick="spotlightModel('carbon')">
+            <rect x="824" y="18" width="320" height="114" rx="16" style="fill: var(--card)" stroke="#f43f5e" stroke-width="2.2" />
+            <rect x="824" y="18" width="320" height="32" rx="14" fill="rgba(244,63,94,0.15)" />
+            <text x="840" y="39" font-size="13.5" font-weight="800" style="fill: var(--fg)">Gemini 4 Carbon</text>
+            <text x="1128" y="38" text-anchor="end" font-size="10" font-weight="700" fill="#e11d48">DEEP PLAN • HIGH</text>
+            <text x="840" y="75" font-size="12" font-weight="600" style="fill: var(--fg)">Architecture, security &amp; threat audits.</text>
+            <text x="840" y="98" font-size="11.5" style="fill: var(--muted)">Use when: Planning stack &amp; auth safety</text>
+            <text x="840" y="116" font-size="11" style="fill: var(--muted)">Best Orchestrator planner for security</text>
+          </g>
+
+          <!-- Mid Right: Claude Sonnet -->
+          <g class="concept-node" data-group="build" data-model="sonnet" onclick="spotlightModel('sonnet')">
+            <rect x="824" y="193" width="320" height="114" rx="16" style="fill: var(--card)" stroke="#8b5cf6" stroke-width="2.2" />
+            <rect x="824" y="193" width="320" height="32" rx="14" fill="rgba(139,92,246,0.16)" />
+            <text x="840" y="214" font-size="13.5" font-weight="800" style="fill: var(--fg)">Claude Sonnet</text>
+            <text x="1128" y="213" text-anchor="end" font-size="10" font-weight="700" fill="#7c3aed">BALANCED CODER</text>
+            <text x="840" y="250" font-size="12" font-weight="600" style="fill: var(--fg)">Everyday coding, tests &amp; clean UI/APIs.</text>
+            <text x="840" y="273" font-size="11.5" style="fill: var(--muted)">Use when: Daily features &amp; fast PRs</text>
+            <text x="840" y="291" font-size="11" style="fill: var(--muted)">Sweet spot of speed, cost &amp; code quality</text>
+          </g>
+
+          <!-- Bottom Right: Claude Opus -->
+          <g class="concept-node" data-group="deep" data-model="opus" onclick="spotlightModel('opus')">
+            <rect x="824" y="368" width="320" height="114" rx="16" style="fill: var(--card)" stroke="#f59e0b" stroke-width="2.2" />
+            <rect x="824" y="368" width="320" height="32" rx="14" fill="rgba(245,158,11,0.16)" />
+            <text x="840" y="389" font-size="13.5" font-weight="800" style="fill: var(--fg)">Claude Opus</text>
+            <text x="1128" y="388" text-anchor="end" font-size="10" font-weight="700" fill="#d97706">MAX INTELLIGENCE</text>
+            <text x="840" y="425" font-size="12" font-weight="600" style="fill: var(--fg)">Hardest bugs, refactors &amp; deep logic.</text>
+            <text x="840" y="448" font-size="11.5" style="fill: var(--muted)">Use when: Subtle edge cases or audits</text>
+            <text x="840" y="466" font-size="11" style="fill: var(--muted)">Step up from Sonnet for high stakes</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="spotlight-bar" id="spotlight-bar">
+        <span class="spotlight-tag">OVERVIEW</span>
+        <span id="spotlight-text">Showing all 7 models. Click any box in the map or a filter pill above to isolate its one-liner role.</span>
+      </div>
+    </section>
+
+    <!-- 3. ONE-LINER MODEL CARDS GRID -->
+    <section class="panel section-pad">
+      <div class="section-head">
+        <h2 class="section-title"><span class="dot" style="background: var(--emerald);"></span> One-Liner Model Cards</h2>
+      </div>
+      <div class="cards-grid">
+        <article class="model-card" data-group="auto" data-model="orchestrator" style="--accent: #6366f1; --pill-bg: rgba(99,102,241,0.14);" onclick="spotlightModel('orchestrator')">
+          <div class="card-top">
+            <h3 class="card-name">Orchestrator</h3>
+            <span class="role-pill">Auto-Pilot</span>
+          </div>
+          <span class="think-pill">Thinking: Auto-managed</span>
+          <p class="one-liner">Pairs a smart planner (Neon/Carbon) with fast Hydrogen execution.</p>
+          <p class="use-when"><strong>Use when:</strong> Building end-to-end without switching</p>
+        </article>
+
+        <article class="model-card" data-group="fast" data-model="hydrogen" style="--accent: #06b6d4; --pill-bg: rgba(6,182,212,0.14);" onclick="spotlightModel('hydrogen')">
+          <div class="card-top">
+            <h3 class="card-name">Gemini 4 Hydrogen</h3>
+            <span class="role-pill">Speed First</span>
+          </div>
+          <span class="think-pill">Thinking: Low / Med / High</span>
+          <p class="one-liner">Fastest model for quick UI polish, CSS, and rapid vibe coding.</p>
+          <p class="use-when"><strong>Use when:</strong> Styling a page fast</p>
+        </article>
+
+        <article class="model-card" data-group="build" data-model="neon" style="--accent: #10b981; --pill-bg: rgba(16,185,129,0.14);" onclick="spotlightModel('neon')">
+          <div class="card-top">
+            <h3 class="card-name">Gemini 4 Neon</h3>
+            <span class="role-pill">Daily Driver</span>
+          </div>
+          <span class="think-pill">Thinking: High / Extra High</span>
+          <p class="one-liner">Best balanced engine for frontend structure, JS backend, and Lighthouse.</p>
+          <p class="use-when"><strong>Use when:</strong> Wiring buttons &amp; backend APIs</p>
+        </article>
+
+        <article class="model-card" data-group="deep" data-model="carbon" style="--accent: #f43f5e; --pill-bg: rgba(244,63,94,0.14);" onclick="spotlightModel('carbon')">
+          <div class="card-top">
+            <h3 class="card-name">Gemini 4 Carbon</h3>
+            <span class="role-pill">Heavy Planner</span>
+          </div>
+          <span class="think-pill">Thinking: High</span>
+          <p class="one-liner">Heaviest Gemini tier for architecture, cybersecurity, and threat modeling.</p>
+          <p class="use-when"><strong>Use when:</strong> Security review before launch</p>
+        </article>
+
+        <article class="model-card" data-group="build" data-model="sonnet" style="--accent: #8b5cf6; --pill-bg: rgba(139,92,246,0.14);" onclick="spotlightModel('sonnet')">
+          <div class="card-top">
+            <h3 class="card-name">Claude Sonnet</h3>
+            <span class="role-pill">Balanced Coder</span>
+          </div>
+          <span class="think-pill">Tier: Fast Everyday Claude</span>
+          <p class="one-liner">Fast, dependable Claude workhorse for features, tests, and code reviews.</p>
+          <p class="use-when"><strong>Use when:</strong> Everyday coding &amp; UI/API work</p>
+        </article>
+
+        <article class="model-card" data-group="deep" data-model="opus" style="--accent: #f59e0b; --pill-bg: rgba(245,158,11,0.14);" onclick="spotlightModel('opus')">
+          <div class="card-top">
+            <h3 class="card-name">Claude Opus</h3>
+            <span class="role-pill">Max Reasoning</span>
+          </div>
+          <span class="think-pill">Tier: Flagship Claude</span>
+          <p class="one-liner">Top Claude intelligence for deep bugs, multi-file refactors, and architecture.</p>
+          <p class="use-when"><strong>Use when:</strong> Stuck on high-stakes logic</p>
+        </article>
+
+        <article class="model-card" data-group="legacy" data-model="argon" style="--accent: #64748b; --pill-bg: rgba(100,116,139,0.14);" onclick="spotlightModel('argon')">
+          <div class="card-top">
+            <h3 class="card-name">Gemini 4 Argon</h3>
+            <span class="role-pill">Legacy</span>
+          </div>
+          <span class="think-pill">Status: Superseded by Neon</span>
+          <p class="one-liner">Early launch tier now replaced by Neon for coding and agent workflows.</p>
+          <p class="use-when"><strong>Use when:</strong> Skip for new OneDoc work</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. ONEDOC PROJECT ROADMAP STRIP + SWITCHING RULE -->
+    <section class="panel section-pad">
+      <div class="section-head">
+        <h2 class="section-title"><span class="dot" style="background: var(--amber);"></span> Your OneDoc Build Roadmap — Phase → Instant Pick</h2>
+      </div>
+      <div class="roadmap-grid">
+        <div class="phase-box" style="--accent: #f43f5e;">
+          <span class="phase-step">1. Plan &amp; Stack</span>
+          <span class="phase-pick">Carbon (High) / Opus</span>
+          <span class="phase-note">Architecture &amp; DB schema</span>
+        </div>
+        <div class="phase-box" style="--accent: #10b981;">
+          <span class="phase-step">2. Frontend &amp; Lighthouse</span>
+          <span class="phase-pick">Neon (High) / Sonnet</span>
+          <span class="phase-note">Clean UI &amp; fast scores</span>
+        </div>
+        <div class="phase-box" style="--accent: #06b6d4;">
+          <span class="phase-step">3. Quick CSS / Vibe Edits</span>
+          <span class="phase-pick">Hydrogen (Med / High)</span>
+          <span class="phase-note">Instant visual tweaks</span>
+        </div>
+        <div class="phase-box" style="--accent: #8b5cf6;">
+          <span class="phase-step">4. JS Backend &amp; Buttons</span>
+          <span class="phase-pick">Neon (High–xHigh) / Sonnet</span>
+          <span class="phase-note">APIs, state &amp; wiring</span>
+        </div>
+        <div class="phase-box" style="--accent: #f59e0b;">
+          <span class="phase-step">5. Cybersecurity &amp; Launch</span>
+          <span class="phase-pick">Carbon (High) / Opus</span>
+          <span class="phase-note">Auth, hardening &amp; audits</span>
+        </div>
+      </div>
+
+      <div class="switch-banner">
+        <span class="switch-badge">SWITCHING RULE</span>
+        <span>Your code lives on disk—switching between Hydrogen, Neon, Carbon, Sonnet, or Opus never loses your project. Inside one chat it keeps history; in a new chat it reads your files.</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const spotlightMessages = {
+      all: ['OVERVIEW', 'Showing all 7 models. Click any box in the map or a filter pill above to isolate its one-liner role.'],
+      auto: ['AUTO-PILOT', 'Orchestrator picks a smart planner (Neon or Carbon) and delegates fast edits to Hydrogen automatically.'],
+      deep: ['PLAN & SECURITY', 'Use Gemini 4 Carbon (High) or Claude Opus for initial architecture, cybersecurity audits, and subtle edge-case bugs.'],
+      build: ['BUILD PHASE', 'Use Gemini 4 Neon (High/xHigh) or Claude Sonnet as your daily workhorse for frontend, JS backend, and wiring every button.'],
+      fast: ['FAST UI & TWEAKS', 'Use Gemini 4 Hydrogen (Low/Med/High) when you want instant visual styling tweaks and rapid vibe coding.'],
+      legacy: ['LEGACY', 'Gemini 4 Argon is an older tier superseded by Neon—skip it for new OneDoc development.'],
+      orchestrator: ['ORCHESTRATOR', 'One-liner: Auto-pairs a smart planner (Neon/Carbon) with fast Hydrogen edits — ideal set-and-forget project mode.'],
+      hydrogen: ['GEMINI 4 HYDROGEN', 'One-liner: Fastest model for quick UI polish, CSS tweaks, and rapid vibe coding (Low/Med/High thinking).'],
+      neon: ['GEMINI 4 NEON', 'One-liner: Main workhorse for clean frontend, JS backend APIs, wiring buttons, and Lighthouse performance.'],
+      carbon: ['GEMINI 4 CARBON', 'One-liner: Heaviest Gemini tier for deep architecture planning, cybersecurity hardening, and threat audits.'],
+      sonnet: ['CLAUDE SONNET', 'One-liner: Balanced, fast everyday Claude coder for building features, writing tests, and clean UI/API iterations.'],
+      opus: ['CLAUDE OPUS', 'One-liner: Top-intelligence Claude tier for complex multi-file refactors, subtle bugs, and high-stakes design.'],
+      argon: ['GEMINI 4 ARGON', 'One-liner: Legacy launch tier superseded by Neon — use Neon instead for active project work.']
+    };
+
+    function applyHighlight(matchFn, key) {
+      document.querySelectorAll('#concept-svg .concept-node, #concept-svg .connector').forEach(el => {
+        const g = el.dataset.group;
+        const m = el.dataset.model;
+        if (g === 'all' || matchFn(g, m)) {
+          el.classList.remove('dimmed');
+        } else {
+          el.classList.add('dimmed');
+        }
+      });
+
+      document.querySelectorAll('.model-card').forEach(card => {
+        const g = card.dataset.group;
+        const m = card.dataset.model;
+        if (key === 'all') {
+          card.classList.remove('dimmed', 'highlighted');
+        } else if (matchFn(g, m)) {
+          card.classList.remove('dimmed');
+          card.classList.add('highlighted');
+        } else {
+          card.classList.add('dimmed');
+          card.classList.remove('highlighted');
+        }
+      });
+
+      const [tag, text] = spotlightMessages[key] || spotlightMessages.all;
+      const bar = document.getElementById('spotlight-bar');
+      bar.querySelector('.spotlight-tag').textContent = tag;
+      document.getElementById('spotlight-text').textContent = text;
+    }
+
+    function selectFilter(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      if (filter === 'all') {
+        applyHighlight(() => true, 'all');
+      } else {
+        applyHighlight(g => g === filter, filter);
+      }
+    }
+
+    function spotlightModel(model) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      applyHighlight((_, m) => m === model, model);
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-toggle').textContent = dark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectFilter(btn.dataset.filter));
+    });
+  </script>
+</body>
+</html>

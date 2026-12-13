@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneDoc — Technical Requirements Document (TRD) &amp; System Workflows</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      background-color: #fdfbf7;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(186, 230, 253, 0.55) 0px, transparent 48%),
+        radial-gradient(at 90% 15%, rgba(233, 213, 255, 0.55) 0px, transparent 45%),
+        radial-gradient(at 80% 85%, rgba(167, 243, 208, 0.45) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(254, 215, 170, 0.45) 0px, transparent 45%),
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #1e293b;
+    }
+
+    .playful-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .playful-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -12px rgba(79, 70, 229, 0.18), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    .rainbow-bar {
+      height: 8px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #f472b6, #fb923c, #34d399);
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.4s linear infinite;
+    }
+
+    .wf-tab {
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .wf-step {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .wf-step:hover {
+      transform: translateY(-2px);
+    }
+
+    .wf-step-active {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35), 0 10px 20px -8px rgba(99, 102, 241, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .code-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      color: #312e81;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; padding: 8px !important; }
+      .playful-card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-4 md:p-6">
+  <div class="max-w-7xl mx-auto space-y-5">
+
+    <!-- HERO HEADER -->
+    <header class="playful-card overflow-hidden">
+      <div class="rainbow-bar w-full"></div>
+      <div class="p-5 md:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-2.5 max-w-4xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              TECHNICAL REQUIREMENTS DOCUMENT (TRD)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">Kotlin + Jetpack Compose (V1)</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">SQLite FTS5 Search</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-violet-100 text-violet-800 border border-violet-200">PDFium + Smart Handoff</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">Ktor Wi-Fi Bridge</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-indigo-950">
+            OneDoc Engineering Blueprint <span class="font-medium text-slate-500">— Architecture, CSS UI &amp; System Workflows</span>
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            How we engineer a <strong class="text-indigo-900">100% offline-first, document-only Android opener &amp; vault</strong> with zero server bills in V1, strict Android Scoped Storage compliance, lightweight rendering (&lt;30 MB APK), and an instant local Wi-Fi bridge to Windows &amp; Mac.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap lg:flex-col items-start lg:items-end gap-2 shrink-0 no-print">
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-indigo-500 via-violet-500 to-pink-500 text-white shadow-md hover:opacity-95 transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / Save TRD PDF
+          </button>
+          <span class="text-xs font-medium text-slate-500">Light Pastel Theme · Interactive Workflows</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: MASTER ARCHITECTURE WORKFLOW (SVG DIAGRAM) -->
+    <section class="playful-card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-200">ARCH 01</span>
+          <h2 class="text-lg font-extrabold text-indigo-950">End-to-End Technical Architecture Workflow</h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Zero Cloud Dependency in V1 · 100% On-Device Processing</span>
+      </div>
+
+      <div class="w-full overflow-x-auto rounded-2xl bg-gradient-to-br from-sky-50/70 via-white to-violet-50/70 border border-indigo-100 p-3">
+        <svg viewBox="0 0 1120 315" class="w-full min-w-[820px] h-auto select-none" role="img" aria-label="OneDoc Technical System Workflow">
+          <!-- Animated Arrows -->
+          <g fill="none" stroke-width="2.8" stroke-linecap="round">
+            <path class="flow-line" d="M 195 105 L 250 105" stroke="#0ea5e9"/>
+            <path class="flow-line" d="M 195 215 C 225 215, 225 135, 250 135" stroke="#ec4899"/>
+            <path class="flow-line" d="M 430 120 L 485 120" stroke="#8b5cf6"/>
+            <path class="flow-line" d="M 675 95 C 710 95, 710 72, 745 72" stroke="#10b981"/>
+            <path class="flow-line" d="M 675 135 C 710 135, 710 175, 745 175" stroke="#6366f1"/>
+            <path class="flow-line" d="M 675 160 C 705 160, 705 262, 745 262" stroke="#f59e0b"/>
+            <path class="flow-line" d="M 920 175 L 955 175" stroke="#6366f1"/>
+            <path class="flow-line" d="M 920 262 L 955 262" stroke="#f59e0b"/>
+          </g>
+
+          <!-- COL 1: INTAKE SOURCES -->
+          <g>
+            <rect x="15" y="45" width="180" height="102" rx="18" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+            <text x="105" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">1A. App Intents &amp; SAF</text>
+            <text x="28" y="94" font-size="12" fill="#0f172a">• ACTION_VIEW / SEND</text>
+            <text x="28" y="114" font-size="12" fill="#0f172a">• Chrome / WhatsApp</text>
+            <text x="28" y="134" font-size="12" fill="#0f172a">• Watched Downloads</text>
+
+            <rect x="15" y="164" width="180" height="96" rx="18" fill="#ffe4e6" stroke="#fb7185" stroke-width="2"/>
+            <text x="105" y="191" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">1B. Paper Scanner</text>
+            <text x="28" y="213" font-size="12" fill="#0f172a">• ML Kit Doc Scanner</text>
+            <text x="28" y="233" font-size="12" fill="#0f172a">• Auto-Crop + Contrast</text>
+            <text x="28" y="250" font-size="12" fill="#0f172a">• Output: Clean PDF</text>
+          </g>
+
+          <!-- COL 2: GATEKEEPER & DEDUPE -->
+          <g>
+            <rect x="250" y="55" width="180" height="190" rx="20" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.2"/>
+            <text x="340" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">2. Intake Gatekeeper</text>
+            <rect x="266" y="98" width="148" height="36" rx="10" fill="#ffffff" stroke="#c4b5fd"/>
+            <text x="340" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">MIME + Magic Bytes</text>
+            <rect x="266" y="144" width="148" height="36" rx="10" fill="#ffffff" stroke="#c4b5fd"/>
+            <text x="340" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">SHA-256 Dedupe</text>
+            <rect x="266" y="190" width="148" height="38" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="340" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">&#10005; Block Media Junk</text>
+          </g>
+
+          <!-- COL 3: SANDBOX VAULT & WORKER -->
+          <g>
+            <rect x="485" y="55" width="190" height="190" rx="20" fill="#d1fae5" stroke="#10b981" stroke-width="2.2"/>
+            <text x="580" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">3. Vault &amp; Indexer</text>
+            <rect x="501" y="98" width="158" height="40" rx="10" fill="#ffffff" stroke="#6ee7b7"/>
+            <text x="580" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">App Sandbox Copy</text>
+            <text x="580" y="132" text-anchor="middle" font-size="12" fill="#475569">filesDir/docs/{sha}</text>
+            <rect x="501" y="146" width="158" height="40" rx="10" fill="#ffffff" stroke="#6ee7b7"/>
+            <text x="580" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">WorkManager Parser</text>
+            <text x="580" y="180" text-anchor="middle" font-size="12" fill="#475569">Text + Source Tag</text>
+            <rect x="501" y="194" width="158" height="36" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+            <text x="580" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Room + SQLite FTS5</text>
+          </g>
+
+          <!-- COL 4: CONSUMPTION ENGINES -->
+          <g>
+            <rect x="745" y="20" width="175" height="96" rx="18" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+            <text x="832" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">4A. Instant Search</text>
+            <text x="760" y="68" font-size="12" fill="#0f172a">• FTS5 Prefix Match</text>
+            <text x="760" y="88" font-size="12" fill="#0f172a">• &lt;25ms for 5k Docs</text>
+            <text x="760" y="106" font-size="12" fill="#0f172a">• Pins + Source Chips</text>
+
+            <rect x="745" y="128" width="175" height="92" rx="18" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+            <text x="832" y="153" text-anchor="middle" font-size="13" font-weight="800" fill="#4338ca">4B. Format Router</text>
+            <text x="760" y="174" font-size="12" fill="#0f172a">• PDF &#8594; PDFium Tile</text>
+            <text x="760" y="193" font-size="12" fill="#0f172a">• DOC/XLS &#8594; Lite View</text>
+            <text x="760" y="212" font-size="12" fill="#0f172a">• TXT/CSV &#8594; Stream</text>
+
+            <rect x="745" y="230" width="175" height="72" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+            <text x="832" y="254" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">4C. Ktor LAN Bridge</text>
+            <text x="760" y="274" font-size="12" fill="#0f172a">• Local HTTP + WS</text>
+            <text x="760" y="292" font-size="12" fill="#0f172a">• QR + 4-Digit PIN</text>
+          </g>
+
+          <!-- COL 5: EXTERNAL / LAPTOP -->
+          <g>
+            <rect x="955" y="128" width="150" height="92" rx="18" fill="#f3e8ff" stroke="#a855f7" stroke-width="2"/>
+            <text x="1030" y="154" text-anchor="middle" font-size="13" font-weight="800" fill="#7e22ce">Edit Handoff</text>
+            <text x="970" y="176" font-size="12" fill="#0f172a">• FileProvider URI</text>
+            <text x="970" y="196" font-size="12" fill="#0f172a">• "Open In..." App</text>
+            <text x="970" y="213" font-size="12" fill="#0f172a">• Save-Back Sync</text>
+
+            <rect x="955" y="230" width="150" height="72" rx="18" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+            <text x="1030" y="254" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">Mac / Win Web</text>
+            <text x="970" y="274" font-size="12" fill="#0f172a">• Any Browser UI</text>
+            <text x="970" y="292" font-size="12" fill="#0f172a">• Drag &amp; Drop Docs</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE DEEP-DIVE WORKFLOW EXPLORER -->
+    <section class="playful-card p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-violet-100 text-violet-800 border border-violet-200">FLOW 02</span>
+          <h2 class="text-lg font-extrabold text-indigo-950">Interactive Technical Workflows (Click Any Workflow &amp; Step)</h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 no-print" id="wf-tabs">
+          <button onclick="switchWorkflow('intake')" data-wf="intake" class="wf-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500 text-white shadow-sm">A. Intake &amp; Scoped Storage</button>
+          <button onclick="switchWorkflow('render')" data-wf="render" class="wf-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-100 text-violet-800 border border-violet-200">B. Multi-Format Render</button>
+          <button onclick="switchWorkflow('search')" data-wf="search" class="wf-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">C. FTS5 Indexing &amp; Search</button>
+          <button onclick="switchWorkflow('bridge')" data-wf="bridge" class="wf-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">D. Wi-Fi Laptop Bridge</button>
+        </div>
+      </div>
+
+      <!-- Step Lanes Container -->
+      <div id="wf-steps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- Technical Step Inspector -->
+      <div id="wf-inspector" class="rounded-2xl p-4 bg-gradient-to-r from-indigo-50 via-sky-50 to-emerald-50 border-2 border-indigo-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600" id="insp-badge">Step Technical Spec</div>
+          <h3 class="text-sm font-extrabold text-indigo-950" id="insp-title">Select any workflow step above</h3>
+          <p class="text-xs text-slate-700 leading-relaxed" id="insp-desc"></p>
+        </div>
+        <div class="shrink-0 flex flex-wrap gap-2" id="insp-chips"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STACK + DATA SCHEMA + WI-FI API -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- TECH STACK & MODULE ARCHITECTURE (5 cols) -->
+      <section class="playful-card lg:col-span-5 p-5 space-y-3.5 border-t-4 border-t-sky-400">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-800">STACK 03</span>
+            <h2 class="text-lg font-extrabold text-indigo-950">Recommended Tech Stack</h2>
+          </div>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">APK &lt; 30 MB</span>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="rounded-2xl p-3 bg-sky-50 border border-sky-200">
+            <div class="font-extrabold text-sky-900">App Layer — Native Kotlin + Jetpack Compose</div>
+            <p class="text-slate-600 mt-1">Direct access to Android <code class="code-chip">Intent</code>, <code class="code-chip">SAF</code>, <code class="code-chip">FileProvider</code>, and smooth 60fps UI without platform-channel lag. <em>(Alt: Flutter + Kotlin channels if targeting native Windows in V2 early.)</em></p>
+          </div>
+          <div class="rounded-2xl p-3 bg-violet-50 border border-violet-200">
+            <div class="font-extrabold text-violet-900">Document Renderers (Zero Bloat)</div>
+            <p class="text-slate-600 mt-1"><code class="code-chip">PdfiumAndroid</code> for crisp PDF tiling; custom lightweight XML/ZIP &#8594; WebView/Canvas readers for <code class="code-chip">.docx/.xlsx/.pptx</code>; <code class="code-chip">ML Kit</code> for paper scanning.</p>
+          </div>
+          <div class="rounded-2xl p-3 bg-emerald-50 border border-emerald-200">
+            <div class="font-extrabold text-emerald-900">Persistence &amp; Indexing — Room + SQLite FTS5</div>
+            <p class="text-slate-600 mt-1">Local relational metadata + inverted FTS5 text index + <code class="code-chip">WorkManager</code> background extraction queue.</p>
+          </div>
+          <div class="rounded-2xl p-3 bg-amber-50 border border-amber-200">
+            <div class="font-extrabold text-amber-900">Laptop Bridge — Embedded Ktor CIO Server</div>
+            <p class="text-slate-600 mt-1">Runs inside a foreground service on LAN; serves a responsive HTML/JS web dashboard to Windows/Mac Chrome.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATABASE SCHEMA + BRIDGE API (7 cols) -->
+      <section class="playful-card lg:col-span-7 p-5 space-y-4 border-t-4 border-t-emerald-400">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800">DATA 04</span>
+            <h2 class="text-lg font-extrabold text-indigo-950">SQLite FTS5 Schema &amp; Local LAN Bridge API</h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Deduplicated · Sync-Ready</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-2xl p-3.5 bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+            <div class="font-extrabold text-emerald-900 flex items-center justify-between">
+              <span>Table: documents</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-200/70 text-emerald-900">Primary</span>
+            </div>
+            <ul class="space-y-1 text-slate-700 font-mono">
+              <li>• <strong>id</strong> TEXT PK (UUID)</li>
+              <li>• <strong>sha256</strong> TEXT UNIQUE (dedupe)</li>
+              <li>• <strong>title</strong>, <strong>ext</strong>, <strong>mime_type</strong></li>
+              <li>• <strong>source_tag</strong> (whatsapp|chrome|scan)</li>
+              <li>• <strong>vault_path</strong>, <strong>size_bytes</strong>, <strong>pages</strong></li>
+              <li>• <strong>is_pinned</strong> INT, <strong>last_opened_at</strong></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900 flex items-center justify-between">
+              <span>Virtual: documents_fts</span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-200/70 text-indigo-900">FTS5</span>
+            </div>
+            <ul class="space-y-1 text-slate-700 font-mono">
+              <li>• <strong>doc_id</strong> UNINDEXED</li>
+              <li>• <strong>title</strong> (weight 5x)</li>
+              <li>• <strong>extracted_text</strong> (full body)</li>
+              <li>• <strong>tags_text</strong> (folder &amp; source)</li>
+              <li class="text-indigo-700 pt-1">Query: <code class="bg-white px-1.5 py-0.5 rounded border border-indigo-200">MATCH 'admit*'</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Local Bridge API Mini-Table -->
+        <div class="overflow-x-auto rounded-2xl border border-amber-200 bg-amber-50/40">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-amber-100/80 text-amber-950 border-b border-amber-200">
+                <th class="py-2 px-3 font-extrabold">LAN Endpoint (V1 Bridge)</th>
+                <th class="py-2 px-3 font-extrabold">Purpose</th>
+                <th class="py-2 px-3 font-extrabold">Security Gate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-200/70 text-slate-700">
+              <tr>
+                <td class="py-2 px-3 font-mono font-bold text-indigo-900">POST /api/pair</td>
+                <td class="py-2 px-3">Exchange 4-digit PIN for short-lived session JWT</td>
+                <td class="py-2 px-3">LAN-only + 3-try rate limit</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-mono font-bold text-indigo-900">GET /api/docs?q=&amp;src=</td>
+                <td class="py-2 px-3">Search library via FTS5 from laptop browser</td>
+                <td class="py-2 px-3">Bearer token required</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-mono font-bold text-indigo-900">GET /api/docs/:id/stream</td>
+                <td class="py-2 px-3">Range-supported download/preview to Chrome</td>
+                <td class="py-2 px-3">Read-only sandbox path check</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-mono font-bold text-indigo-900">POST /api/docs/upload</td>
+                <td class="py-2 px-3">Drag-and-drop PDF/Doc from laptop &#8594; phone vault</td>
+                <td class="py-2 px-3">MIME whitelist + size guard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 4: PERFORMANCE SLAs, PRIVACY & EDGE-CASE MATRIX -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- SLAs & SECURITY (5 cols) -->
+      <section class="playful-card lg:col-span-5 p-5 space-y-3 border-t-4 border-t-rose-400">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-800">SLA 05</span>
+          <h2 class="text-lg font-extrabold text-indigo-950">Performance, Security &amp; Play Compliance</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-2xl p-3 bg-sky-50 border border-sky-200">
+            <div class="text-slate-500 font-semibold">Cold Open to Home</div>
+            <div class="text-xl font-extrabold text-sky-700">&lt; 1.2s</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-emerald-50 border border-emerald-200">
+            <div class="text-slate-500 font-semibold">PDF 1st Page Render</div>
+            <div class="text-xl font-extrabold text-emerald-700">&lt; 200ms</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-violet-50 border border-violet-200">
+            <div class="text-slate-500 font-semibold">FTS5 Search (5k Docs)</div>
+            <div class="text-xl font-extrabold text-violet-700">&lt; 25ms</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-rose-50 border border-rose-200">
+            <div class="text-slate-500 font-semibold">Silent Network Calls</div>
+            <div class="text-xl font-extrabold text-rose-700">0 Bytes</div>
+          </div>
+        </div>
+
+        <ul class="text-xs text-slate-700 space-y-1.5 bg-rose-50/60 border border-rose-200 rounded-2xl p-3.5 leading-relaxed">
+          <li>• <strong class="text-rose-950">No Restricted Permissions:</strong> Never requests <code class="code-chip">MANAGE_EXTERNAL_STORAGE</code>; uses Scoped Storage + SAF safely.</li>
+          <li>• <strong class="text-rose-950">Memory Guard:</strong> Stream-hashes large files in 64KB chunks; caps bitmap tile cache to 12.5% of app heap.</li>
+          <li>• <strong class="text-rose-950">V3 Vault Encryption:</strong> Android Keystore + <code class="code-chip">EncryptedFile</code> / SQLCipher for PIN-locked IDs &amp; bank papers.</li>
+        </ul>
+      </section>
+
+      <!-- EDGE CASE MATRIX (7 cols) -->
+      <section class="playful-card lg:col-span-7 p-5 space-y-3 border-t-4 border-t-amber-400">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-800">EDGE 06</span>
+            <h2 class="text-lg font-extrabold text-indigo-950">Failure &amp; Edge-Case Handling Matrix</h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Real-World Resilience</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-indigo-50 text-indigo-950 border-b border-indigo-100">
+                <th class="py-2.5 px-3 font-extrabold">Scenario</th>
+                <th class="py-2.5 px-3 font-extrabold">Detection</th>
+                <th class="py-2.5 px-3 font-extrabold">System Recovery</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700 bg-white">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">Same WhatsApp PDF opened 3x</td>
+                <td class="py-2.5 px-3">SHA-256 hash matches DB</td>
+                <td class="py-2.5 px-3">Skip duplicate copy; bump <code class="code-chip">last_opened_at</code></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">Complex Excel / Word breaks</td>
+                <td class="py-2.5 px-3">Unsupported chart/macro flag</td>
+                <td class="py-2.5 px-3">Show notice banner + 1-tap <code class="code-chip">Open in...</code> handoff</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">Password-locked Bank PDF</td>
+                <td class="py-2.5 px-3">PDFium password exception</td>
+                <td class="py-2.5 px-3">Prompt password cleanly (never store PIN in plaintext)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">OS kills background indexer</td>
+                <td class="py-2.5 px-3"><code class="code-chip">index_status = PENDING</code></td>
+                <td class="py-2.5 px-3"><code class="code-chip">WorkManager</code> auto-resumes on next app open</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">User shares casual photo/meme</td>
+                <td class="py-2.5 px-3">Image MIME incoming</td>
+                <td class="py-2.5 px-3">Ask: <em>"Convert to Document PDF?"</em> or politely decline</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    const workflows = {
+      intake: {
+        activeBtnClass: 'bg-sky-500 text-white shadow-sm',
+        inactiveBtnClass: 'bg-sky-100 text-sky-800 border border-sky-200',
+        steps: [
+          {
+            num: 'Step 1',
+            color: 'bg-sky-50 border-sky-200',
+            badgeColor: 'bg-sky-200 text-sky-900',
+            title: 'Intent / SAF Capture',
+            summary: 'Catch file from WhatsApp, Chrome, Gmail, or Downloads.',
+            detail: 'Android delivers a content:// URI via ACTION_VIEW or ACTION_SEND. For Watched Folders (e.g. Downloads), Storage Access Framework (ACTION_OPEN_DOCUMENT_TREE) persists URI read permission safely across reboots.',
+            chips: ['ACTION_VIEW', 'ACTION_SEND', 'SAF Tree URI']
+          },
+          {
+            num: 'Step 2',
+            color: 'bg-violet-50 border-violet-200',
+            badgeColor: 'bg-violet-200 text-violet-900',
+            title: 'Document Gatekeeper',
+            summary: 'Verify real document type via magic bytes & MIME.',
+            detail: 'Reads first 16 bytes + ContentResolver MIME to verify PDF (%PDF-), ZIP-based OOXML (PK.. for DOCX/XLSX/PPTX), or UTF-8 text. Casual images trigger an optional Scan-to-PDF prompt; videos/APKs are blocked.',
+            chips: ['Magic Bytes Check', 'OOXML Sniff', 'Zero Media Junk']
+          },
+          {
+            num: 'Step 3',
+            color: 'bg-emerald-50 border-emerald-200',
+            badgeColor: 'bg-emerald-200 text-emerald-900',
+            title: 'Stream Hash & Dedupe',
+            summary: 'Compute SHA-256 in 64KB chunks; avoid duplicates.',
+            detail: 'Streams input InputStream through MessageDigest("SHA-256") directly into a temp file. If sha256 already exists in Room DB, deletes temp file and updates last_opened_at + source tag.',
+            chips: ['64KB Streaming', 'SHA-256 Unique', 'O(1) Lookup']
+          },
+          {
+            num: 'Step 4',
+            color: 'bg-amber-50 border-amber-200',
+            badgeColor: 'bg-amber-200 text-amber-900',
+            title: 'Vault Save & Auto-Tag',
+            summary: 'Store in app sandbox and enqueue search indexing.',
+            detail: 'Moves file into filesDir/vault/{sha256}.{ext}, detects referrer/callingPackage (whatsapp, chrome, gmail) for source_tag, inserts Room record, and dispatches background FTS5 indexing.',
+            chips: ['filesDir/vault/', 'Referrer Tag', 'WorkManager']
+          }
+        ]
+      },
+      render: {
+        activeBtnClass: 'bg-violet-500 text-white shadow-sm',
+        inactiveBtnClass: 'bg-violet-100 text-violet-800 border border-violet-200',
+        steps: [
+          {
+            num: 'Step 1',
+            color: 'bg-violet-50 border-violet-200',
+            badgeColor: 'bg-violet-200 text-violet-900',
+            title: 'Format Router',
+            summary: 'Dispatch file to the lightest native viewer engine.',
+            detail: 'Inspects verified extension/MIME and routes PDF -> PdfiumViewer, TXT/CSV -> Streaming LazyColumn Reader, DOCX/XLSX/PPTX -> Lightweight Client Parser, keeping APK under 30 MB.',
+            chips: ['Zero LibreOffice', '<30MB APK', 'Offline Ready']
+          },
+          {
+            num: 'Step 2',
+            color: 'bg-sky-50 border-sky-200',
+            badgeColor: 'bg-sky-200 text-sky-900',
+            title: 'PDF Tile & Text Layer',
+            summary: 'Render crisp zoomed pages with LRU bitmap cache.',
+            detail: 'PdfiumAndroid renders visible viewport pages plus +/-1 prefetch page into an LruCache capped at 12.5% heap. Dark-mode invert toggle keeps night reading comfortable.',
+            chips: ['PdfiumAndroid', 'LruCache', 'Night Mode']
+          },
+          {
+            num: 'Step 3',
+            color: 'bg-emerald-50 border-emerald-200',
+            badgeColor: 'bg-emerald-200 text-emerald-900',
+            title: 'Lite Office Parser',
+            summary: 'Unpack OOXML to clean HTML/Grid with complexity check.',
+            detail: 'Reads word/document.xml, xl/sharedStrings.xml, or ppt/slides/*.xml via ZipInputStream. Flags unsupported macros/complex pivot charts so users get an honest fallback prompt.',
+            chips: ['ZipInputStream', 'Native Grid', 'Confidence Check']
+          },
+          {
+            num: 'Step 4',
+            color: 'bg-rose-50 border-rose-200',
+            badgeColor: 'bg-rose-200 text-rose-900',
+            title: '"Open In..." Handoff',
+            summary: 'Share scoped URI to external editor + track save-back.',
+            detail: 'Exposes a temporary FileProvider content:// URI with FLAG_GRANT_READ_URI_PERMISSION | WRITE. On return to app, compares file mtime/SHA-256 and refreshes library copy.',
+            chips: ['FileProvider', 'Save-Back Diff', 'Zero Data Loss']
+          }
+        ]
+      },
+      search: {
+        activeBtnClass: 'bg-emerald-500 text-white shadow-sm',
+        inactiveBtnClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+        steps: [
+          {
+            num: 'Step 1',
+            color: 'bg-emerald-50 border-emerald-200',
+            badgeColor: 'bg-emerald-200 text-emerald-900',
+            title: 'Background Queue',
+            summary: 'WorkManager extracts text without lagging UI.',
+            detail: 'Runs at low priority with exponential backoff after a new document enters the vault. Marks index_status = PENDING -> INDEXED so UI stays 60fps smooth.',
+            chips: ['WorkManager', 'Non-Blocking', 'Battery Safe']
+          },
+          {
+            num: 'Step 2',
+            color: 'bg-sky-50 border-sky-200',
+            badgeColor: 'bg-sky-200 text-sky-900',
+            title: 'Text Extraction',
+            summary: 'Pull searchable text from PDFs, Docs & (V2) OCR.',
+            detail: 'Extracts embedded PDF text (up to first 100 pages per batch), Office XML text nodes, and CSV headers. In V2, image-only scans run through on-device ML Kit OCR.',
+            chips: ['PDF Text', 'XML Text', 'V2 On-Device OCR']
+          },
+          {
+            num: 'Step 3',
+            color: 'bg-violet-50 border-violet-200',
+            badgeColor: 'bg-violet-200 text-violet-900',
+            title: 'FTS5 Tokenization',
+            summary: 'Index title (5x weight), body text & source tags.',
+            detail: 'Inserts normalized text into SQLite FTS5 virtual table using unicode61 tokenizer with diacritic folding, supporting instant partial word queries like "timetab*".',
+            chips: ['SQLite FTS5', 'unicode61', 'Prefix Match']
+          },
+          {
+            num: 'Step 4',
+            color: 'bg-amber-50 border-amber-200',
+            badgeColor: 'bg-amber-200 text-amber-900',
+            title: '<25ms Ranked Results',
+            summary: 'Return snippet highlights + Pinned docs at top.',
+            detail: 'Combines BM25 relevance score with recency boost and source filter chips (From WhatsApp, From Chrome) to surface the exact PDF in under 3 seconds total.',
+            chips: ['BM25 Ranking', 'Snippet Preview', '<25ms Query']
+          }
+        ]
+      },
+      bridge: {
+        activeBtnClass: 'bg-amber-500 text-white shadow-sm',
+        inactiveBtnClass: 'bg-amber-100 text-amber-800 border border-amber-200',
+        steps: [
+          {
+            num: 'Step 1',
+            color: 'bg-amber-50 border-amber-200',
+            badgeColor: 'bg-amber-200 text-amber-900',
+            title: 'Start Ktor Server',
+            summary: 'Spin up ephemeral HTTP/WS server on local Wi-Fi.',
+            detail: 'User taps "Open on Laptop". Starts a Foreground Service running Ktor CIO engine bound to the device local IPv4 address on an open port, showing an active notification.',
+            chips: ['Ktor CIO', 'Foreground Service', '₹0 Cloud Cost']
+          },
+          {
+            num: 'Step 2',
+            color: 'bg-sky-50 border-sky-200',
+            badgeColor: 'bg-sky-200 text-sky-900',
+            title: 'QR + 4-Digit PIN Pair',
+            summary: 'Generate one-time session URL & short PIN.',
+            detail: 'Displays local URL (e.g. http://192.168.1.14:8443) and QR code. Entering the rotating 4-digit PIN on Windows/Mac browser mints an in-memory session JWT.',
+            chips: ['QR Code', '4-Digit PIN', 'Session JWT']
+          },
+          {
+            num: 'Step 3',
+            color: 'bg-emerald-50 border-emerald-200',
+            badgeColor: 'bg-emerald-200 text-emerald-900',
+            title: 'Browser Desk Sync',
+            summary: 'Browse, search, download & drag-drop upload docs.',
+            detail: 'Embedded lightweight HTML/CSS/JS web desk lets laptop users search FTS5, stream PDFs with HTTP Range headers, and drop desktop docs straight into phone vault.',
+            chips: ['HTTP Range', 'Drag & Drop', 'Mac/Win Chrome']
+          },
+          {
+            num: 'Step 4',
+            color: 'bg-rose-50 border-rose-200',
+            badgeColor: 'bg-rose-200 text-rose-900',
+            title: 'Auto-Shutdown Guard',
+            summary: 'Stop server cleanly after inactivity or tap.',
+            detail: 'Closes sockets, invalidates session JWT, and stops foreground service after 15 minutes of inactivity or manual disconnect—protecting battery and LAN privacy.',
+            chips: ['15m Timeout', 'Token Wipe', 'Battery Safe']
+          }
+        ]
+      }
+    };
+
+    let currentWf = 'intake';
+    let currentStepIdx = 0;
+
+    function switchWorkflow(wfKey) {
+      currentWf = wfKey;
+      currentStepIdx = 0;
+
+      document.querySelectorAll('#wf-tabs .wf-tab').forEach(btn => {
+        const key = btn.dataset.wf;
+        const cfg = workflows[key];
+        btn.className = 'wf-tab px-3 py-1.5 rounded-xl text-xs font-bold ' + (key === wfKey ? cfg.activeBtnClass : cfg.inactiveBtnClass);
+      });
+
+      renderSteps();
+    }
+
+    function selectStep(idx) {
+      currentStepIdx = idx;
+      renderSteps();
+    }
+
+    function renderSteps() {
+      const wf = workflows[currentWf];
+      const grid = document.getElementById('wf-steps-grid');
+      grid.innerHTML = '';
+
+      wf.steps.forEach((step, idx) => {
+        const isActive = idx === currentStepIdx;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => selectStep(idx);
+        card.className = `wf-step text-left rounded-2xl p-3.5 border-2 ${step.color} ${isActive ? 'wf-step-active' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${step.badgeColor}">${step.num}</span>
+            <span class="text-xs font-bold text-slate-400">${idx < wf.steps.length - 1 ? 'Next &#8594;' : 'Done &#10003;'}</span>
+          </div>
+          <div class="text-sm font-extrabold text-indigo-950">${step.title}</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${step.summary}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      const active = wf.steps[currentStepIdx];
+      document.getElementById('insp-badge').textContent = `${active.num} · Technical Implementation`;
+      document.getElementById('insp-title').textContent = active.title;
+      document.getElementById('insp-desc').textContent = active.detail;
+      const chipsEl = document.getElementById('insp-chips');
+      chipsEl.innerHTML = active.chips.map(c => `<span class="code-chip">${c}</span>`).join('');
+    }
+
+    switchWorkflow('intake');
+  </script>
+</body>
+</html>
