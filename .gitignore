@@ -6,3 +6,6 @@ onedoc/dist/
 *.textClipping
 coverage/
 
+.odubic/
+.agents/
+.mcp.json

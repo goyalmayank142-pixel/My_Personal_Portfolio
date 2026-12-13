@@ -175,14 +175,14 @@ export function App() {
       await installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       if (choice.outcome === 'accepted') {
-        pushToast('success', 'OneDoc installed & pinned as a standalone app!');
+        pushToast('success', 'OneSec installed & pinned as a standalone app!');
       }
       setInstallPrompt(null);
       return;
     }
     pushToast(
       'info',
-      'Pin OneDoc: In Chrome click ⋮ → Save & Share → Install/Create Shortcut; in Safari click File → Add to Dock; or double-click Open_OneDoc.command inside MyDoc!',
+      'Pin OneSec: In Chrome click ⋮ → Save & Share → Install/Create Shortcut; in Safari click File → Add to Dock; or double-click Open_OneDoc.command inside MyDoc!',
     );
   }
 
@@ -425,7 +425,7 @@ export function App() {
     const url = URL.createObjectURL(zipBlob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `OneDoc_Vault_Backup_${new Date().toISOString().slice(0, 10)}.zip`;
+    a.download = `OneSec_Vault_Backup_${new Date().toISOString().slice(0, 10)}.zip`;
     a.click();
     URL.revokeObjectURL(url);
     pushToast('success', `Exported ${docs.length} document(s) organized by sector into a ZIP backup!`);
@@ -449,7 +449,7 @@ export function App() {
         `Restored ${added} document(s) from backup (${dupes} duplicate(s) already in vault).`,
       );
     } catch {
-      pushToast('blocked', 'Could not read ZIP backup file. Please choose a valid OneDoc backup .zip.');
+      pushToast('blocked', 'Could not read ZIP backup file. Please choose a valid OneSec backup .zip.');
     }
   }
 
@@ -599,7 +599,7 @@ export function App() {
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-600 text-white">
-                  <Sparkles className="w-3.5 h-3.5" /> OneDoc
+                  <Sparkles className="w-3.5 h-3.5" /> OneSec
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                   <ShieldCheck className="w-3.5 h-3.5" /> Documents-Only Vault (IndexedDB)
@@ -616,7 +616,7 @@ export function App() {
                 </button>
               </div>
               <h1 className="text-xl sm:text-2xl font-extrabold text-indigo-950">
-                OneDoc — All Files &amp; Workspace Apps in One Place
+                OneSec — All Files &amp; Workspace Apps in One Place
               </h1>
               <p className="text-xs sm:text-sm text-slate-600">
                 Open &amp; save Docs, Slides, Sheets, PDF, AirPage, AirSheet, Forms, and DBSheet inside dedicated sectors across every OS.
