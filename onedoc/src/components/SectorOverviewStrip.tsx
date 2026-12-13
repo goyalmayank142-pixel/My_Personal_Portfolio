@@ -170,7 +170,7 @@ export function SectorOverviewStrip({
       <div className="rounded-3xl bg-white/60 border border-indigo-100/90 p-3 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
-            Interactive Workspace Modules (Create &amp; Edit Inside OneDoc)
+            Interactive Workspace Modules (Create &amp; Edit Inside OneSec)
           </span>
           <span className="text-[11px] font-semibold text-slate-500">
             AirPage · AirSheet · Forms · DBSheet
